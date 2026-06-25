@@ -56,34 +56,19 @@ export default function Navigation() {
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
               className="flex items-center gap-3 flex-shrink-0"
             >
-              {/* Logo image — shown on scroll (light bg), hidden on hero */}
+              {/* Logo image — always shown */}
+              {/* On hero (dark bg): use mix-blend-mode:screen to make the cream bg transparent */}
+              {/* On scrolled (light bg): show naturally */}
               <img
-                src="/manus-storage/logo_38cdfe12.jpg"
+                src="/manus-storage/logo_official_c6ee5273.jpg"
                 alt="One in a Miller Events"
                 className="w-auto object-contain transition-all duration-500"
                 style={{
-                  height: scrolled ? "48px" : "52px",
-                  opacity: scrolled ? 1 : 0,
-                  position: scrolled ? "relative" : "absolute",
+                  height: scrolled ? "52px" : "56px",
+                  mixBlendMode: scrolled ? "normal" : "screen",
+                  opacity: scrolled ? 1 : 0.95,
                 }}
               />
-              {/* Text logo for hero (white) */}
-              {!scrolled && (
-                <div className="flex flex-col leading-none">
-                  <span
-                    className="font-display tracking-widest uppercase"
-                    style={{ fontSize: "13px", color: "#FAF6F0", letterSpacing: "0.25em", fontWeight: 400 }}
-                  >
-                    One in a Miller
-                  </span>
-                  <span
-                    className="font-script"
-                    style={{ fontSize: "18px", color: "#D4A855", marginTop: "2px" }}
-                  >
-                    Events
-                  </span>
-                </div>
-              )}
             </a>
 
             {/* Desktop Nav */}
@@ -136,7 +121,7 @@ export default function Navigation() {
       >
         <div className="flex flex-col items-center justify-center h-full gap-8">
           <img
-            src="/manus-storage/logo_38cdfe12.jpg"
+            src="/manus-storage/logo_official_c6ee5273.jpg"
             alt="One in a Miller Events"
             className="h-16 w-auto object-contain mb-4"
           />

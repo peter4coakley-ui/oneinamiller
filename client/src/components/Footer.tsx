@@ -23,21 +23,17 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand Column */}
           <div>
-            {/* Text-based logo for dark background */}
-            <div className="mb-5">
-              <p
-                className="font-display tracking-widest uppercase"
-                style={{ fontSize: "14px", color: "#D4A855", letterSpacing: "0.2em", fontWeight: 400 }}
-              >
-                One in a Miller
-              </p>
-              <p
-                className="font-script"
-                style={{ fontSize: "22px", color: "rgba(212, 168, 85, 0.8)", marginTop: "2px" }}
-              >
-                Events
-              </p>
-            </div>
+            {/* Official logo — mix-blend-mode screen makes cream bg transparent on dark */}
+            <img
+              src="/manus-storage/logo_official_c6ee5273.jpg"
+              alt="One in a Miller Events"
+              className="mb-5 w-auto object-contain"
+              style={{
+                height: "64px",
+                mixBlendMode: "screen",
+                opacity: 0.95,
+              }}
+            />
             <p
               className="font-body leading-relaxed text-sm"
               style={{ color: "rgba(250, 246, 240, 0.55)", fontWeight: 300 }}
