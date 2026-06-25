@@ -55,7 +55,7 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-5 sm:px-8 max-w-5xl mx-auto w-full">
         {/* Pre-title label */}
         <div
           className="flex items-center justify-center gap-4 mb-6"

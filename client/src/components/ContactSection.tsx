@@ -61,7 +61,7 @@ export default function ContactSection() {
       />
 
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           {/* Left: Image + Contact Info */}
           <div>
             <div className="reveal mb-10">
@@ -152,7 +152,7 @@ export default function ContactSection() {
           {/* Right: Contact Form */}
           <div className="reveal">
             <div
-              className="p-10 bg-white"
+              className="p-6 sm:p-10 bg-white"
               style={{
                 border: "1px solid rgba(184, 131, 58, 0.15)",
                 boxShadow: "0 4px 40px rgba(44, 36, 22, 0.06)",
@@ -194,7 +194,7 @@ export default function ContactSection() {
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label
                           className="font-body text-xs tracking-widest uppercase block mb-2"
@@ -253,7 +253,7 @@ export default function ContactSection() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label
                           className="font-body text-xs tracking-widest uppercase block mb-2"

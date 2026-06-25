@@ -1,7 +1,8 @@
 /**
  * About Section — One in a Miller Events
  * Design: Asymmetric layout — portrait left, text right
- * Watercolor blob decorative elements in background
+ * Mobile: stacked, full-width, generous spacing
+ * Headshot: placeholder block until real photo provided
  */
 
 import { useEffect, useRef } from "react";
@@ -30,7 +31,7 @@ export default function AboutSection() {
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -41,7 +42,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative overflow-hidden py-28 lg:py-36"
+      className="relative overflow-hidden py-20 lg:py-36"
       style={{ background: "#FAF6F0" }}
     >
       {/* Watercolor blob decorations */}
@@ -61,52 +62,90 @@ export default function AboutSection() {
       />
 
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left: Portrait Image */}
-          <div className="reveal relative">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+          {/* Left: Headshot Placeholder */}
+          <div className="reveal relative order-2 lg:order-1">
             <div
               className="relative overflow-hidden"
               style={{ borderRadius: "2px" }}
             >
-              <img
-                src="/manus-storage/planner_portrait_a3b9a430.jpg"
-                alt="Chelsea — Lead Wedding Planner at One in a Miller Events"
-                className="w-full object-cover"
-                style={{ height: "580px", objectPosition: "top" }}
-              />
+              {/* Headshot placeholder */}
+              <div
+                className="w-full flex flex-col items-center justify-center"
+                style={{
+                  height: "clamp(320px, 55vw, 560px)",
+                  background: "linear-gradient(135deg, #F2EBE0 0%, #E8DDD0 100%)",
+                  border: "1.5px dashed rgba(184, 131, 58, 0.45)",
+                }}
+              >
+                {/* Camera icon */}
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  className="mb-4"
+                  style={{ opacity: 0.45 }}
+                >
+                  <path
+                    d="M8 16h4l4-6h16l4 6h4a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z"
+                    stroke="#B8833A"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="24" cy="28" r="7" stroke="#B8833A" strokeWidth="1.5" />
+                  <circle cx="24" cy="28" r="3" fill="#B8833A" fillOpacity="0.2" />
+                </svg>
+                <p
+                  className="font-display text-center px-8"
+                  style={{ color: "#B8833A", fontSize: "18px", fontWeight: 400, fontStyle: "italic", opacity: 0.7 }}
+                >
+                  Headshot Image Here
+                </p>
+                <p
+                  className="font-body text-center mt-2 px-8"
+                  style={{ color: "#9A8A75", fontSize: "12px", letterSpacing: "0.1em", textTransform: "uppercase" }}
+                >
+                  Chelsea · Lead Wedding Planner
+                </p>
+              </div>
+
               {/* Gold frame accent */}
               <div
-                className="absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
-                style={{ borderColor: "rgba(184, 131, 58, 0.3)" }}
+                className="absolute -bottom-3 -right-3 w-full h-full border pointer-events-none hidden sm:block"
+                style={{ borderColor: "rgba(184, 131, 58, 0.25)" }}
               />
             </div>
 
             {/* Floating credential badge */}
             <div
-              className="absolute -bottom-6 left-8 bg-white py-4 px-6 shadow-lg"
+              className="absolute -bottom-5 left-4 sm:left-8 bg-white py-3 px-5 shadow-lg"
               style={{ borderLeft: "3px solid #B8833A" }}
             >
-              <p className="font-body text-xs tracking-widest uppercase text-gold mb-1">
+              <p className="font-body text-xs tracking-widest uppercase text-gold mb-0.5">
                 Certified
               </p>
-              <p className="font-display text-xl font-medium" style={{ color: "#2C2416" }}>
+              <p className="font-display text-lg font-medium" style={{ color: "#2C2416" }}>
                 Wedding Planner
               </p>
-              <p className="font-body text-xs text-gray-500 mt-1">North Country, NY</p>
+              <p className="font-body text-xs text-gray-500 mt-0.5">North Country, NY</p>
             </div>
           </div>
 
           {/* Right: Text Content */}
-          <div className="lg:pl-8">
+          <div className="order-1 lg:order-2 lg:pl-8 pt-2 lg:pt-0">
             <div className="reveal">
               <p className="section-label mb-4">About Chelsea</p>
-              <hr className="gold-rule w-16 mb-8" style={{ marginLeft: 0, background: "#B8833A", height: "1px", border: "none" }} />
+              <hr
+                className="w-16 mb-8"
+                style={{ marginLeft: 0, background: "#B8833A", height: "1px", border: "none" }}
+              />
             </div>
 
             <h2
               className="reveal font-display leading-tight mb-6"
               style={{
-                fontSize: "clamp(36px, 4vw, 54px)",
+                fontSize: "clamp(32px, 5vw, 54px)",
                 fontWeight: 400,
                 color: "#2C2416",
                 lineHeight: 1.15,
@@ -119,7 +158,7 @@ export default function AboutSection() {
             </h2>
 
             <p
-              className="reveal font-body leading-relaxed mb-6"
+              className="reveal font-body leading-relaxed mb-5"
               style={{ color: "#5C4A30", fontSize: "16px", fontWeight: 300 }}
             >
               Welcome to One in a Miller Events — a Certified Wedding Planning company

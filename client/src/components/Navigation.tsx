@@ -2,7 +2,7 @@
  * Navigation Component — One in a Miller Events
  * Design: North Country Warmth
  * Transparent on hero, transitions to cream/white on scroll
- * Logo: ONE IN A MILLER Events with sunburst mark
+ * Logo: Official transparent PNG
  */
 
 import { useEffect, useState } from "react";
@@ -28,12 +28,18 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    setTimeout(() => {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 300);
   };
 
   return (
@@ -42,31 +48,32 @@ export default function Navigation() {
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
           background: scrolled
-            ? "rgba(250, 246, 240, 0.96)"
+            ? "rgba(250, 246, 240, 0.97)"
             : "transparent",
-          backdropFilter: scrolled ? "blur(12px)" : "none",
+          backdropFilter: scrolled ? "blur(16px)" : "none",
           boxShadow: scrolled ? "0 1px 0 rgba(184, 131, 58, 0.15)" : "none",
         }}
       >
         <div className="container">
-          <div className="flex items-center justify-between h-20">
+          <div
+            className="flex items-center justify-between"
+            style={{ height: scrolled ? "68px" : "80px", transition: "height 0.4s ease" }}
+          >
             {/* Logo */}
             <a
               href="#"
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-              className="flex items-center gap-3 flex-shrink-0"
+              className="flex items-center flex-shrink-0"
             >
-              {/* Logo image — always shown */}
-              {/* On hero (dark bg): use mix-blend-mode:screen to make the cream bg transparent */}
-              {/* On scrolled (light bg): show naturally */}
               <img
-                src="/manus-storage/logo_official_c6ee5273.jpg"
+                src="/manus-storage/logo_transparent_17262514.png"
                 alt="One in a Miller Events"
                 className="w-auto object-contain transition-all duration-500"
                 style={{
-                  height: scrolled ? "52px" : "56px",
-                  mixBlendMode: scrolled ? "normal" : "screen",
-                  opacity: scrolled ? 1 : 0.95,
+                  height: scrolled ? "44px" : "50px",
+                  filter: scrolled
+                    ? "none"
+                    : "drop-shadow(0 1px 3px rgba(0,0,0,0.3)) brightness(1.05)",
                 }}
               />
             </a>
@@ -86,7 +93,7 @@ export default function Navigation() {
             </nav>
 
             {/* CTA + Mobile Toggle */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <button
                 onClick={() => handleNavClick("#contact")}
                 className="hidden md:inline-flex btn-gold text-xs"
@@ -97,10 +104,13 @@ export default function Navigation() {
 
               {/* Mobile menu toggle */}
               <button
-                className="md:hidden p-2 rounded"
+                className="md:hidden flex items-center justify-center w-10 h-10 rounded-sm transition-colors duration-200"
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-label="Toggle menu"
-                style={{ color: scrolled ? "#2C2416" : "#FAF6F0" }}
+                style={{
+                  color: scrolled ? "#2C2416" : "#FAF6F0",
+                  background: menuOpen ? "rgba(184,131,58,0.1)" : "transparent",
+                }}
               >
                 {menuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -109,32 +119,50 @@ export default function Navigation() {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay — full screen, elegant */}
       <div
-        className="fixed inset-0 z-40 md:hidden transition-all duration-400"
+        className="fixed inset-0 z-40 md:hidden flex flex-col"
         style={{
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? "auto" : "none",
-          background: "rgba(250, 246, 240, 0.98)",
-          backdropFilter: "blur(20px)",
+          background: "#FAF6F0",
+          transition: "opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1)",
         }}
       >
-        <div className="flex flex-col items-center justify-center h-full gap-8">
+        {/* Top bar with logo + close */}
+        <div
+          className="flex items-center justify-between px-6 flex-shrink-0"
+          style={{ height: "80px", borderBottom: "1px solid rgba(184,131,58,0.12)" }}
+        >
           <img
-            src="/manus-storage/logo_official_c6ee5273.jpg"
+            src="/manus-storage/logo_transparent_17262514.png"
             alt="One in a Miller Events"
-            className="h-16 w-auto object-contain mb-4"
+            style={{ height: "42px", width: "auto", objectFit: "contain" }}
           />
+          <button
+            className="flex items-center justify-center w-10 h-10"
+            onClick={() => setMenuOpen(false)}
+            style={{ color: "#2C2416" }}
+          >
+            <X size={22} />
+          </button>
+        </div>
+
+        {/* Nav links — large, staggered */}
+        <div className="flex-1 flex flex-col justify-center px-8 gap-1">
           {navLinks.map((link, i) => (
             <button
               key={link.label}
               onClick={() => handleNavClick(link.href)}
-              className="font-display text-4xl font-light transition-all duration-200"
+              className="text-left py-4 font-display transition-all duration-200 border-b"
               style={{
+                fontSize: "clamp(28px, 8vw, 40px)",
+                fontWeight: 300,
                 color: "#2C2416",
-                transform: menuOpen ? "translateY(0)" : "translateY(20px)",
+                borderColor: "rgba(184,131,58,0.1)",
+                transform: menuOpen ? "translateX(0)" : "translateX(-24px)",
                 opacity: menuOpen ? 1 : 0,
-                transition: `all 0.4s cubic-bezier(0.23, 1, 0.32, 1) ${i * 60}ms`,
+                transition: `all 0.45s cubic-bezier(0.23, 1, 0.32, 1) ${i * 55 + 80}ms`,
               }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "#B8833A"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "#2C2416"; }}
@@ -142,17 +170,30 @@ export default function Navigation() {
               {link.label}
             </button>
           ))}
+        </div>
+
+        {/* Bottom CTA + contact */}
+        <div
+          className="px-8 pb-10 flex flex-col gap-4"
+          style={{
+            transform: menuOpen ? "translateY(0)" : "translateY(20px)",
+            opacity: menuOpen ? 1 : 0,
+            transition: `all 0.45s cubic-bezier(0.23, 1, 0.32, 1) ${navLinks.length * 55 + 100}ms`,
+          }}
+        >
           <button
             onClick={() => handleNavClick("#contact")}
-            className="btn-gold mt-4"
-            style={{
-              transform: menuOpen ? "translateY(0)" : "translateY(20px)",
-              opacity: menuOpen ? 1 : 0,
-              transition: `all 0.4s cubic-bezier(0.23, 1, 0.32, 1) ${navLinks.length * 60}ms`,
-            }}
+            className="btn-gold w-full justify-center text-sm"
           >
             Let's Plan Together
           </button>
+          <a
+            href="mailto:Chelsea@oneinamillerevents.com"
+            className="font-body text-sm text-center"
+            style={{ color: "#B8833A", letterSpacing: "0.02em" }}
+          >
+            Chelsea@oneinamillerevents.com
+          </a>
         </div>
       </div>
     </>
