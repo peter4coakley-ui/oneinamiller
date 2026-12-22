@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ONE IN A MILLER EVENTS — Design System
+   Theme: North Country Warmth
+   Palette: Warm Cream · Burnished Gold · Deep Sage · Blush
+   Typography: Cormorant Garamond (display) + Jost (body)
+   ============================================================ */
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    --background: 40 50% 97%;
+    --foreground: 35 25% 12%;
+    --card: 40 40% 98%;
+    --card-foreground: 35 25% 12%;
+    --popover: 40 40% 98%;
+    --popover-foreground: 35 25% 12%;
+    --primary: 35 40% 45%;
+    --primary-foreground: 40 50% 97%;
+    --secondary: 35 20% 92%;
+    --secondary-foreground: 35 25% 20%;
+    --muted: 35 20% 92%;
+    --muted-foreground: 35 15% 45%;
+    --accent: 35 20% 92%;
+    --accent-foreground: 35 25% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 35 40% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Jost', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      max-width: 1320px;
+    }
+  }
+
+  /* Brand-specific utilities */
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-body {
+    font-family: 'Jost', sans-serif;
+  }
+
+  .text-gold {
+    color: #B8833A;
+  }
+
+  .text-sage {
+    color: #5C6B4A;
+  }
+
+  .bg-cream {
+    background-color: #FAF6F0;
+  }
+
+  .bg-cream-dark {
+    background-color: #F2EBE0;
+  }
+
+  .bg-gold {
+    background-color: #B8833A;
+  }
+
+  .bg-sage {
+    background-color: #5C6B4A;
+  }
+
+  .border-gold {
+    border-color: #B8833A;
+  }
+
+  /* Sunburst decorative element */
+  .sunburst-line {
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: #B8833A;
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+
+  /* Gold rule divider */
+  .gold-rule {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #B8833A, transparent);
+    margin: 0 auto;
+  }
+
+  /* Watercolor blob decorative shapes */
+  .watercolor-blob {
+    position: absolute;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* Elegant button styles */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 36px;
+    background: #B8833A;
+    color: #FAF6F0;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    text-decoration: none;
+  }
+
+  .btn-gold:hover {
+    background: #9A6A28;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184, 131, 58, 0.3);
+  }
+
+  .btn-gold:active {
+    transform: scale(0.97) translateY(0);
+  }
+
+  .btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 35px;
+    background: transparent;
+    color: #B8833A;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid #B8833A;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    text-decoration: none;
+  }
+
+  .btn-outline-gold:hover {
+    background: #B8833A;
+    color: #FAF6F0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184, 131, 58, 0.25);
+  }
+
+  /* Scroll reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Nav link underline animation */
+  .nav-link {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #B8833A;
+    transition: width 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Gallery image hover */
+  .gallery-item {
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #B8833A;
+  }
+}
+
+/* Scroll animation keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
